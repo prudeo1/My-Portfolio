@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr P</title>
+    <meta name="description" content="Explore the future of decentralized applications with our cutting-edge Web3 platform. Seamless, secure, and revolutionary.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a855f7'><path d='M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z'/></svg>">
+    
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Color Variables */
+            --color-black: #000000;
+            --color-white: #ffffff;
+            --color-purple-300: #d8b4fe;
+            --color-purple-400: #c084fc;
+            --color-purple-500: #a855f7;
+            --color-purple-600: #9333ea;
+            --color-purple-700: #7e22ce;
+            --color-purple-900: #581c87;
+            --color-purple-950: #3b0764;
+            --color-pink-400: #f472b6;
+            --color-pink-500: #ec4899;
+            --color-pink-600: #db2777;
+            --color-pink-700: #be185d;
+            --color-pink-900: #831843;
+            --color-blue-400: #60a5fa;
+            --color-blue-500: #3b82f6;
+            --color-green-300: #86efac;
+            --color-green-400: #4ade80;
+            --color-red-400: #f87171;
+            --color-orange-500: #f97316;
+
+            /* Spacing Variables */
+            --spacing-1: 0.25rem;
+            --spacing-2: 0.5rem;
+            --spacing-3: 0.75rem;
+            --spacing-4: 1rem;
+            --spacing-6: 1.5rem;
+            --spacing-8: 2rem;
+            --spacing-12: 3rem;
+            --spacing-16: 4rem;
+            --spacing-24: 6rem;
+
+            /* Border Radius */
+            --radius-sm: 0.125rem;
+            --radius-md: 0.375rem;
+            --radius-lg: 0.5rem;
+            --radius-xl: 0.75rem;
+            --radius-2xl: 1rem;
+            --radius-3xl: 1.5rem;
+            --radius-full: 9999px;
+
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Responsive spacing scale */
+            --spacing-xs: 0.125rem;
+            --spacing-sm: 0.25rem;
+            --spacing-md: 0.5rem;
+            --spacing-lg: 1rem;
+            --spacing-xl: 1.5rem;
+            --spacing-2xl: 2rem;
+            --spacing-3xl: 3rem;
+            --spacing-4xl: 4rem;
+            --spacing-5xl: 6rem;
+
+            /* Fluid typography */
+            --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+            --text-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+            --text-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+            --text-lg: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
+            --text-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+            --text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+            --text-3xl: clamp(1.875rem, 1.5rem + 1.875vw, 2.25rem);
+            --text-4xl: clamp(2.25rem, 1.8rem + 2.25vw, 3rem);
+            --text-5xl: clamp(3rem, 2rem + 5vw, 4.5rem);
+
+            /* Glass effect variables */
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --glass-blur: 20px;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Main Container */
+        .main-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--color-black) 0%, var(--color-purple-950) 50%, var(--color-black) 100%);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: var(--spacing-lg);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            width: calc(100% - var(--spacing-2xl));
+            max-width: 1200px;
+        }
+
+        @media (max-width: 767px) {
+            .header {
+                top: var(--spacing-md);
+                width: calc(100% - var(--spacing-lg));
+            }
+        }
+
+        .header__container {
+            padding: var(--spacing-lg) var(--spacing-2xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        @media (max-width: 767px) {
+            .header__container {
+                padding: var(--spacing-md) var(--spacing-lg);
+            }
+        }
+
+        /* Logo */
+        .header__logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-2);
+            position: relative;
+            padding: var(--spacing-2) var(--spacing-3);
+            border-radius: var(--radius-xl);
+            transition: all var(--transition-normal);
+            text-decoration: none;
+        }
+
+        .header__logo:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .header__logo-icon {
+            color: var(--color-purple-400);
+            width: 28px;
+            height: 28px;
+            filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.3));
+            transition: all var(--transition-normal);
+        }
+
+        .header__logo:hover .header__logo-icon {
+            transform: rotate(10deg) scale(1.1);
+            filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.5));
+        }
+
+        .header__logo-text {
+            font-weight: 700;
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, var(--color-purple-400) 0%, var(--color-pink-500) 50%, var(--color-blue-400) 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Navigation */
+        .header__nav {
+            display: none;
+            align-items: center;
+            gap: var(--spacing-2);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: liquidFloat 6s ease-in-out infinite;
+            transition: all var(--transition-normal);
+        }
+
+        @keyframes liquidFloat {
+            0%, 100% { border-radius: var(--radius-2xl); }
+            25% { border-radius: 1.5rem 1rem 1.5rem 1rem; }
+            50% { border-radius: 1rem 1.5rem 1rem 1.5rem; }
+            75% { border-radius: 1.5rem 1rem 1.5rem 1rem; }
+        }
+
+        .header__nav:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.04) 100%);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        @media (min-width: 768px) {
+            .header__nav {
+                display: flex;
+            }
+        }
+
+        .header__nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: var(--spacing-3) var(--spacing-4);
+            border-radius: var(--radius-xl);
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: relative;
+            transition: all var(--transition-normal);
+            overflow: hidden;
+        }
+
+        .header__nav-link::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            border-radius: var(--radius-full);
+            transition: all var(--transition-normal);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        .header__nav-link:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .header__nav-link:hover {
+            color: var(--color-white);
+            transform: translateY(-1px);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Wallet Button */
+        .wallet-button {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: var(--color-purple-400);
+            padding: var(--spacing-3) var(--spacing-4);
+            border-radius: var(--radius-2xl);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-2);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-weight: 500;
+            box-shadow: 0 4px 16px rgba(168, 85, 247, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .wallet-button::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+            border-radius: var(--radius-full);
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        .wallet-button:hover::before {
+            width: 200%;
+            height: 200%;
+        }
+
+        .wallet-button:hover {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(236, 72, 153, 0.25) 100%);
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.2);
+        }
+
+        .wallet-button--connected {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(16, 185, 129, 0.15) 100%);
+            border-color: rgba(34, 197, 94, 0.3);
+            color: var(--color-green-300);
+        }
+
+        .wallet-button--connecting {
+            opacity: 0.7;
+            cursor: not-allowed;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 16px rgba(168, 85, 247, 0.1); }
+            50% { box-shadow: 0 4px 16px rgba(168, 85, 247, 0.3); }
+        }
+
+        .wallet-button__icon {
+            width: 18px;
+            height: 18px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.3));
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-5xl) 0 var(--spacing-4xl);
+            margin-top: 80px;
+        }
+
+        @media (max-width: 767px) {
+            .hero {
+                min-height: 100vh;
+                padding: var(--spacing-4xl) 0 var(--spacing-3xl);
+                margin-top: 60px;
+            }
+        }
+
+        .hero__canvas {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-canvas {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero__content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+            z-index: 10;
+            position: relative;
+            width: 100%;
+        }
+
+        .hero__content--with-profile {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-4xl);
+        }
+
+        @media (max-width: 1023px) {
+            .hero__content--with-profile {
+                flex-direction: column;
+                gap: var(--spacing-3xl);
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hero__content--with-profile {
+                gap: var(--spacing-2xl);
+            }
+            .hero__content {
+                padding: 0 var(--spacing-md);
+            }
+        }
+
+        .hero__text {
+            max-width: 48rem;
+        }
+
+        .hero__badge {
+            margin-bottom: var(--spacing-2);
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+        }
+
+        .badge {
+            padding: var(--spacing-1) var(--spacing-3);
+            border-radius: var(--radius-full);
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero__title {
+            font-size: var(--text-5xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-xl);
+            background: linear-gradient(to right, var(--color-white), var(--color-purple-400), var(--color-pink-400));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease-out 0.4s forwards;
+        }
+
+        .hero__description {
+            font-size: var(--text-xl);
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: var(--spacing-2xl);
+            max-width: 36rem;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out 0.6s forwards;
+        }
+
+        @media (max-width: 1023px) {
+            .hero__description {
+                max-width: 100%;
+            }
+        }
+
+        .hero__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-lg);
+            justify-content: flex-start;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 0.8s ease-out 0.8s forwards;
+        }
+
+        @media (max-width: 1023px) {
+            .hero__actions {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 479px) {
+            .hero__actions {
+                flex-direction: column;
+                width: 100%;
+                gap: var(--spacing-md);
+            }
+        }
+
+        /* Profile Picture */
+        .hero__profile {
+            flex-shrink: 0;
+            opacity: 0;
+            transform: scale(0.8);
+            animation: fadeInScale 0.8s ease-out 1.0s forwards;
+        }
+
+        .profile-picture {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 767px) {
+            .profile-picture {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        .profile-picture__image {
+            width: 100%;
+            height: 100%;
+            border-radius: var(--radius-full);
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 3;
+            transition: transform var(--transition-normal);
+        }
+
+        .profile-picture:hover .profile-picture__image {
+            transform: scale(1.05);
+        }
+
+        .profile-picture__ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(45deg, var(--color-purple-500), var(--color-pink-500), var(--color-blue-400), var(--color-purple-500));
+            background-size: 300% 300%;
+            animation: gradientRotate 3s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .profile-picture__glow {
+            position: absolute;
+            inset: -20px;
+            border-radius: var(--radius-full);
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, rgba(236, 72, 153, 0.2) 50%, transparent 70%);
+            filter: blur(20px);
+            z-index: 0;
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes gradientRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.4; transform: scale(1); }
+            100% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Scroll Indicator */
+        .hero__scroll-indicator {
+            position: absolute;
+            bottom: var(--spacing-2xl);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 2s forwards;
+        }
+
+        .scroll-text {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.875rem;
+            margin-bottom: var(--spacing-2);
+        }
+
+        .scroll-icon {
+            color: rgba(255, 255, 255, 0.5);
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(-25%);
+                animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+            }
+            50% {
+                transform: translateY(0);
+                animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-xl);
+            font-weight: 500;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            gap: var(--spacing-2);
+            font-family: inherit;
+        }
+
+        .btn--primary {
+            background: linear-gradient(to right, var(--color-purple-600), var(--color-pink-600));
+            color: var(--color-white);
+            padding: var(--spacing-6) var(--spacing-8);
+        }
+
+        .btn--primary:hover {
+            background: linear-gradient(to right, var(--color-purple-700), var(--color-pink-700));
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(147, 51, 234, 0.5);
+        }
+
+        .btn--outline {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            color: var(--color-white);
+            padding: var(--spacing-6) var(--spacing-8);
+        }
+
+        .btn--outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn--outline-glass {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            color: var(--color-white);
+            padding: var(--spacing-4) var(--spacing-6);
+        }
+
+        .btn--outline-glass:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn--large {
+            padding: var(--spacing-xl) var(--spacing-2xl);
+            font-size: var(--text-base);
+        }
+
+        @media (max-width: 767px) {
+            .btn--large {
+                padding: var(--spacing-lg) var(--spacing-xl);
+                font-size: var(--text-sm);
+            }
+        }
+
+        @media (max-width: 479px) {
+            .btn--large {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .btn__icon {
+            width: 16px;
+            height: 16px;
+            transition: transform var(--transition-fast);
+        }
+
+        .btn:hover .btn__icon {
+            transform: translateX(4px);
+        }
+
+        /* Crypto Ticker */
+        .crypto-ticker-container {
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        .ticker {
+            overflow: hidden;
+            padding: var(--spacing-3) 0;
+        }
+
+        .ticker__content {
+            display: flex;
+            animation: marquee 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ticker__item {
+            display: flex;
+            align-items: center;
+            margin: 0 var(--spacing-xl);
+            min-width: max-content;
+        }
+
+        .ticker__symbol {
+            font-weight: 500;
+            margin-right: var(--spacing-1);
+        }
+
+        .ticker__price {
+            color: rgba(255, 255, 255, 0.7);
+            margin-right: var(--spacing-2);
+        }
+
+        .ticker__change {
+            display: flex;
+            align-items: center;
+        }
+
+        .change--positive {
+            color: var(--color-green-400);
+        }
+
+        .change--negative {
+            color: var(--color-red-400);
+        }
+
+        /* Features Section */
+        .features {
+            padding: var(--spacing-5xl) 0;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .features__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+            position: relative;
+        }
+
+        /* Floating background elements */
+        .features__float-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .features__float-element {
+            position: absolute;
+            border-radius: var(--radius-full);
+            opacity: 0.1;
+            filter: blur(40px);
+            animation: floatUpDown 6s ease-in-out infinite;
+        }
+
+        .features__float-element:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, var(--color-purple-500), var(--color-pink-500));
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 8s;
+        }
+
+        .features__float-element:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, var(--color-blue-400), var(--color-purple-400));
+            top: 60%;
+            right: 15%;
+            animation-delay: -2s;
+            animation-duration: 10s;
+        }
+
+        .features__float-element:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, var(--color-pink-400), var(--color-purple-600));
+            top: 30%;
+            right: 30%;
+            animation-delay: -4s;
+            animation-duration: 7s;
+        }
+
+        .features__float-element:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, var(--color-purple-400), var(--color-blue-500));
+            bottom: 20%;
+            left: 20%;
+            animation-delay: -1s;
+            animation-duration: 9s;
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(-40px) translateX(-5px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(-20px) translateX(-10px) rotate(270deg);
+            }
+        }
+
+        .features__header {
+            text-align: center;
+            margin-bottom: var(--spacing-16);
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-size: var(--text-4xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+            background: linear-gradient(to right, var(--color-purple-400), var(--color-pink-600));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-description {
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 42rem;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-size: var(--text-lg);
+        }
+
+        /* Features Grid */
+        .features__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 640px) {
+            .features__grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--spacing-xl);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .features__grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: var(--spacing-xl);
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .features__grid {
+                gap: var(--spacing-2xl);
+            }
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            backdrop-filter: blur(16px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-6);
+            transition: all var(--transition-normal);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            min-height: 280px;
+            opacity: 0;
+            transform: translateY(60px) scale(0.8);
+        }
+
+        .feature-card.animate {
+            animation: revealCard 0.8s ease-out forwards;
+        }
+
+        @keyframes revealCard {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (max-width: 639px) {
+            .feature-card {
+                min-height: 240px;
+                padding: var(--spacing-5);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .feature-card {
+                min-height: 320px;
+                text-align: left;
+            }
+        }
+
+        .feature-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.8s ease;
+            z-index: 1;
+        }
+
+        .feature-card:hover::after {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.04) 100%);
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(168, 85, 247, 0.25), 0 0 0 1px rgba(168, 85, 247, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+
+        .feature-card__icon {
+            margin: 0 auto var(--spacing-4) auto;
+            padding: var(--spacing-4);
+            border-radius: var(--radius-xl);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            transition: all var(--transition-normal);
+        }
+
+        @media (min-width: 1024px) {
+            .feature-card__icon {
+                margin: 0 0 var(--spacing-4) 0;
+            }
+        }
+
+        .feature-card:hover .feature-card__icon {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.3);
+        }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            transition: all var(--transition-normal);
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+        }
+
+        .feature-icon--purple { color: var(--color-purple-400); }
+        .feature-icon--pink { color: var(--color-pink-400); }
+        .feature-icon--blue { color: var(--color-blue-400); }
+        .feature-icon--orange { color: var(--color-orange-500); }
+
+        .feature-card__title {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-3);
+            color: var(--color-white);
+            transition: all var(--transition-fast);
+            position: relative;
+            z-index: 2;
+            line-height: 1.3;
+        }
+
+        .feature-card:hover .feature-card__title {
+            color: var(--color-purple-300);
+            transform: translateY(-2px);
+        }
+
+        .feature-card__description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+            flex-grow: 1;
+            font-size: var(--text-base);
+        }
+
+        .feature-card:hover .feature-card__description {
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: var(--spacing-24) 0;
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1));
+        }
+
+        .portfolio__container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-4);
+        }
+
+        .portfolio__header {
+            text-align: center;
+            margin-bottom: var(--spacing-16);
+        }
+
+        /* Portfolio Slider */
+        .portfolio-slider {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .portfolio-slider__main {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-slider__main {
+                height: 500px;
+            }
+        }
+
+        .portfolio-slider__slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .portfolio-slider__slide.active {
+            opacity: 1;
+        }
+
+        /* Portfolio Slide */
+        .portfolio-slide {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 100%;
+            gap: 0;
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-slide {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr auto;
+            }
+        }
+
+        .portfolio-slide__image-container {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(45deg, var(--color-purple-900), var(--color-pink-900));
+        }
+
+        .portfolio-slide__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .portfolio-slide:hover .portfolio-slide__image {
+            transform: scale(1.05);
+        }
+
+        .portfolio-slide__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(168, 85, 247, 0.2) 50%, rgba(236, 72, 153, 0.2) 100%);
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+            padding: var(--spacing-6);
+        }
+
+        .portfolio-slide__badges {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-2);
+            align-items: flex-end;
+        }
+
+        .portfolio-badge {
+            padding: var(--spacing-1) var(--spacing-3);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 500;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .portfolio-badge--featured {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 193, 7, 0.2) 100%);
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        .portfolio-badge--category {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .portfolio-slide__content {
+            padding: var(--spacing-8);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 100%);
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-slide__content {
+                padding: var(--spacing-6);
+            }
+        }
+
+        .portfolio-slide__title {
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-4);
+            background: linear-gradient(135deg, var(--color-white) 0%, var(--color-purple-400) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-slide__title {
+                font-size: var(--text-2xl);
+            }
+        }
+
+        .portfolio-slide__description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            font-size: var(--text-base);
+            margin-bottom: var(--spacing-6);
+        }
+
+        .portfolio-slide__technologies {
+            margin-bottom: var(--spacing-6);
+        }
+
+        .portfolio-slide__tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-2);
+            margin-top: var(--spacing-3);
+        }
+
+        .portfolio-tech-tag {
+            padding: var(--spacing-1) var(--spacing-3);
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            color: var(--color-purple-300);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Navigation Arrows */
+        .portfolio-slider__arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-full);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .portfolio-slider__arrow:hover {
+            background: rgba(168, 85, 247, 0.3);
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .portfolio-slider__arrow--prev {
+            left: var(--spacing-4);
+        }
+
+        .portfolio-slider__arrow--next {
+            right: var(--spacing-4);
+        }
+
+        /* Dots Navigation */
+        .portfolio-slider__dots {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-2);
+            padding: var(--spacing-4);
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        .portfolio-slider__dot {
+            width: 12px;
+            height: 12px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .portfolio-slider__dot.active {
+            background: var(--color-purple-400);
+            transform: scale(1.2);
+        }
+
+        .portfolio-slider__dot:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        /* NFT Showcase */
+        .nft-showcase {
+            padding: var(--spacing-24) 0;
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5));
+        }
+
+        .nft-showcase__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-4);
+        }
+
+        .nft-showcase__header {
+            text-align: center;
+            margin-bottom: var(--spacing-16);
+        }
+
+        /* NFT Grid */
+        .nft-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        @media (min-width: 640px) {
+            .nft-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--spacing-lg);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .nft-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .nft-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: var(--spacing-xl);
+            }
+        }
+
+        .nft-card {
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .nft-card.animate {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .nft-card__container {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-xl);
+            backdrop-filter: blur(4px);
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: var(--spacing-4);
+            transition: all var(--transition-normal);
+        }
+
+        .nft-card__container:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .nft-card__image-container {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-4);
+        }
+
+        .nft-card__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .nft-card:hover .nft-card__image {
+            transform: scale(1.1);
+        }
+
+        .nft-card__overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+            display: flex;
+            align-items: flex-end;
+            padding: var(--spacing-4);
+        }
+
+        .nft-card:hover .nft-card__overlay {
+            opacity: 1;
+        }
+
+        .nft-card__button {
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            color: var(--color-white);
+            padding: var(--spacing-3);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .nft-card__button:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .nft-card__badge {
+            position: absolute;
+            top: var(--spacing-2);
+            left: var(--spacing-2);
+            padding: var(--spacing-1) var(--spacing-2);
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: var(--radius-md);
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .nft-card__content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-2);
+        }
+
+        .nft-card__title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: var(--spacing-1);
+            color: var(--color-white);
+            transition: color var(--transition-fast);
+        }
+
+        .nft-card:hover .nft-card__title {
+            color: var(--color-purple-400);
+        }
+
+        .nft-card__creator {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+            margin-bottom: var(--spacing-2);
+        }
+
+        .nft-card__pricing {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nft-card__price {
+            font-weight: 500;
+            color: var(--color-purple-400);
+        }
+
+        .nft-card__last-sale {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .nft-showcase__cta {
+            margin-top: var(--spacing-12);
+            text-align: center;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: var(--spacing-24) 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cta__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-4);
+        }
+
+        .cta__card {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-3xl);
+            backdrop-filter: blur(24px);
+            background: linear-gradient(to right, rgba(88, 28, 135, 0.4), rgba(131, 24, 67, 0.4));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: var(--spacing-4xl);
+        }
+
+        @media (max-width: 767px) {
+            .cta__card {
+                padding: var(--spacing-2xl);
+                border-radius: var(--radius-2xl);
+            }
+        }
+
+        .cta__content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--spacing-2xl);
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .cta__content {
+                flex-direction: row;
+                align-items: flex-start;
+                text-align: left;
+            }
+        }
+
+        .cta__title {
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .cta__description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .btn--cta {
+            background-color: var(--color-white);
+            color: var(--color-purple-900);
+            padding: var(--spacing-6) var(--spacing-8);
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        .btn--cta:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Footer */
+        .footer {
+            padding: var(--spacing-12) 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-4);
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-2xl);
+        }
+
+        @media (min-width: 640px) {
+            .footer__grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--spacing-xl);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer__grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: var(--spacing-2xl);
+            }
+        }
+
+        .footer__brand {
+            grid-column: span 1;
+        }
+
+        .footer__logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-2);
+            margin-bottom: var(--spacing-4);
+            text-decoration: none;
+        }
+
+        .footer__logo-icon {
+            color: var(--color-purple-400);
+            width: 24px;
+            height: 24px;
+        }
+
+        .footer__logo-text {
+            font-weight: 700;
+            font-size: 1.25rem;
+            background: linear-gradient(to right, var(--color-purple-400), var(--color-pink-600));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer__tagline {
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: var(--spacing-4);
+            line-height: 1.6;
+        }
+
+        .footer__column-title {
+            font-weight: 500;
+            font-size: 1.125rem;
+            margin-bottom: var(--spacing-4);
+            color: var(--color-white);
+        }
+
+        .footer__links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-2);
+        }
+
+        .footer__link {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+            line-height: 1.6;
+        }
+
+        .footer__link:hover {
+            color: var(--color-white);
+        }
+
+        .footer__bottom {
+            margin-top: var(--spacing-12);
+            padding-top: var(--spacing-6);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer__bottom {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+
+        .footer__copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 767px) {
+            .header__logo-text {
+                font-size: var(--text-lg);
+            }
+
+            .wallet-button {
+                padding: var(--spacing-md) var(--spacing-lg);
+                font-size: var(--text-sm);
+                border-radius: var(--radius-xl);
+            }
+
+            .wallet-button__icon {
+                width: 16px;
+                height: 16px;
+            }
+
+            .features {
+                padding: var(--spacing-4xl) 0;
+            }
+
+            .features__container {
+                padding: 0 var(--spacing-md);
+            }
+
+            .section-description {
+                font-size: var(--text-base);
+            }
+
+            .feature-card__title {
+                font-size: var(--text-lg);
+                margin-bottom: var(--spacing-2);
+            }
+
+            .feature-card__description {
+                font-size: var(--text-sm);
+                line-height: 1.5;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .ticker__content {
+                animation: none;
+            }
+
+            .scroll-icon {
+                animation: none;
+            }
+
+            .header__nav {
+                animation: none;
+            }
+
+            .header__logo-text {
+                animation: none;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Screen Reader Only */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body>
+    <main class="main-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header__container">
+                <a href="#" class="header__logo">
+                    <svg class="header__logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/>
+                    </svg>
+                    <span class="header__logo-text">Mr P</span>
+                </a>
+
+<!-- ------------NAV BAR-------------- -->
+
+                <nav class="header__nav">
+                    <a href="#features" class="header__nav-link">Features</a>
+                    <a href="#portfolio" class="header__nav-link">Portfolio</a>
+                    <a href="#explore" class="header__nav-link">Explore</a>
+                    <a href="#footer__container" class="header__nav-link">Contact Us</a>
+
+                    <!-- <a href="#roadmap" class="header__nav-link">Roadmap</a>
+                    <a href="#team" class="header__nav-link">Team</a> -->
+                </nav>
+
+                <button class="wallet-button" id="walletButton">
+                    <svg class="wallet-button__icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21 18v1a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v1M16 10h2a2 2 0 012 2v2a2 2 0 01-2 2h-2m-4-6h4v6h-4z"/>
+                    </svg>
+                    <span id="walletText">Connect With Us</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero__canvas">
+                <div class="hero-canvas" id="heroCanvas"></div>
+            </div>
+
+            <div class="hero__content hero__content--with-profile">
+                <div class="hero__text">
+                    <div class="hero__badge">
+                        <span class="badge">Next Generation Developer</span>
+                    </div>
+
+                    <h1 class="hero__title">
+                        Redefining Digital Ownership
+                    </h1>
+
+                    <p class="hero__description">
+                        Helping you bring your <span style="color: #4ade80;">Web2</span> and <span style="color: #60a5fa;">Web3</span> projects to life with seamless, secure, and future-ready solutions.
+                    </p>
+
+                    <div class="hero__actions">
+                        <a href="#features">
+                            <button class="btn btn--primary btn--large">
+                                Get Started
+                                <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                                </svg>
+                            </button>
+                        </a>
+ 
+                        <a href="#portfolio">
+                            <button class="btn btn--outline btn--large">
+                                Learn More
+                            </button>
+                        </a>
+                       
+                    </div>
+                </div>
+
+<!-- -------MY PROFILE-------- -->
+                <div class="hero__profile">
+                    <div class="profile-picture">
+                        <img src="images/Mr P.png" alt="Profile" class="profile-picture__image" />
+                        <div class="profile-picture__ring"></div>
+                        <div class="profile-picture__glow"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero__scroll-indicator">
+                <span class="scroll-text">Scroll to explore</span>
+                <svg class="scroll-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 10l5 5 5-5z"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Crypto Ticker -->
+        <div class="crypto-ticker-container">
+            <div class="ticker">
+                <div class="ticker__content" id="cryptoTicker">
+                    <!-- Crypto data will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <div class="features__container">
+                <!-- Floating background elements -->
+                <div class="features__float-bg">
+                    <div class="features__float-element"></div>
+                    <div class="features__float-element"></div>
+                    <div class="features__float-element"></div>
+                    <div class="features__float-element"></div>
+                </div>
+
+                <div class="features__header">
+                    <h2 class="section-title">Revolutionary Features</h2>
+                    <p class="section-description">
+                        By combining cutting-edge technology with intuitive design to ensure every client is satisfied in the best way
+                    </p>
+                </div>
+
+                <div class="features__grid">
+                    <div class="feature-card" data-delay="0.1">
+                        <div class="feature-card__icon">
+                            <svg class="feature-icon feature-icon--purple" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M21 18v1a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v1M16 10h2a2 2 0 012 2v2a2 2 0 01-2 2h-2m-4-6h4v6h-4z"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Fast Execution</h3>
+                        <p class="feature-card__description">Giving you a fast delivery because we prioritize speed</p>
+                    </div>
+
+                    <div class="feature-card" data-delay="0.25">
+                        <div class="feature-card__icon">
+                            <svg class="feature-icon feature-icon--pink" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0m-15 0H3m16.5 0H21m-1.5 0H12m-8.457 3.077l1.41-.513m14.095-5.13l1.41-.513M5.106 17.785l1.15-.964m11.49-9.642l1.149-.964M7.501 19.795l.75-1.3m7.5-12.99l.75-1.3m-6.063 16.658l.26-1.477m2.605-14.772l.26-1.477m0 17.726l-.26-1.477M10.698 4.614l-.26-1.477M16.5 19.794l-.75-1.299M7.5 4.205L12 12m6.894 5.785l-1.149-.964M6.256 7.178l-1.15-.964m15.352 8.864l-1.41-.513M4.954 9.435l-1.41-.514M12.002 12l-3.75 6.495a7.5 7.5 0 006.495 3.75L12.002 12z"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Effeciency</h3>
+                        <p class="feature-card__description">Not just delivering on time, we give a neat and responsive execution</p>
+                    </div>
+
+                    <div class="feature-card" data-delay="0.4">
+                        <div class="feature-card__icon">
+                            <svg class="feature-icon feature-icon--blue" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 3v2.25M18 3v2.25M3 9.75h18m-18 0v8.25a2.25 2.25 0 002.25 2.25h13.5A2.25 2.25 0 0021 18V9.75M3 9.75V6a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 6v3.75m-16.5 0h16.5"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Promotion</h3>
+                        <p class="feature-card__description">Regardless of your business, we've go promotional strategies to get you seen by thousands of people</p>
+                    </div>
+
+                    <div class="feature-card" data-delay="0.55">
+                        <div class="feature-card__icon">
+                            <svg class="feature-icon feature-icon--orange" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Partnership</h3>
+                        <p class="feature-card__description">Most business with brilliant ideas, due to lack of proper collaboration, and we're here tofix that</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="portfolio">
+            <div class="portfolio__container">
+                <div class="portfolio__header">
+                    <h2 class="section-title">Previous Work</h2>
+                    <p class="section-description">
+                        Explore our portfolio of innovative Web3 projects, showcasing cutting-edge blockchain solutions and decentralized applications that push the boundaries of what's possible.
+                    </p>
+                </div>
+
+                <div class="portfolio-slider" id="portfolioSlider">
+                    <div class="portfolio-slider__main">
+                        <!-- Slide 1 -->
+                        <div class="portfolio-slider__slide active">
+                            <div class="portfolio-slide">
+                                <div class="portfolio-slide__image-container">
+                                    <img src="images/cookie.png" alt="DeFi Trading Platform" class="portfolio-slide__image" />
+                                    <div class="portfolio-slide__overlay">
+                                        <div class="portfolio-slide__badges">
+                                            <span class="portfolio-badge portfolio-badge--featured">Featured</span>
+                                            <span class="portfolio-badge portfolio-badge--category">Web3 Application</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="portfolio-slide__content">
+                                    <div class="portfolio-slide__header">
+                                        <h3 class="portfolio-slide__title">DeFi Trading Platform</h3>
+                                        <p class="portfolio-slide__description">
+                                            A comprehensive decentralized trading platform with advanced charting, portfolio management, and yield farming capabilities.
+                                        </p>
+                                    </div>
+                                    <div class="portfolio-slide__technologies">
+                                        <div class="portfolio-slide__tech-list">
+                                            <span class="portfolio-tech-tag">React</span>
+                                            <span class="portfolio-tech-tag">Web3.js</span>
+                                            <span class="portfolio-tech-tag">Solidity</span>
+                                            <span class="portfolio-tech-tag">TypeScript</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="portfolio-slider__slide">
+                            <div class="portfolio-slide">
+                                <div class="portfolio-slide__image-container">
+                                    <img src=" width='800' height='600' viewBox='0 0 800 600'et='0%25' style='; width='800' height='600' fill='url(%23grad2)' /%3E%3Ctext x='400' y='300' text-anchor='middle' fill='white' font-size='48' font-family='Aralt="NFT Marketplace" class="portfolio-slide__image" />
+                                    <div class="portfolio-slide__overlay">
+                                        <div class="portfolio-slide__badges">
+                                            <span class="portfolio-badge portfolio-badge--featured">Featured</span>
+                                            <span class="portfolio-badge portfolio-badge--category">Blockchain Platform</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="portfolio-slide__content">
+                                    <div class="portfolio-slide__header">
+                                        <h3 class="portfolio-slide__title">NFT Marketplace</h3>
+                                        <p class="portfolio-slide__description">
+                                            Full-featured NFT marketplace with minting, trading, and auction functionality. Built with cutting-edge Web3 technologies.
+                                        </p>
+                                    </div>
+                                    <div class="portfolio-slide__technologies">
+                                        <div class="portfolio-slide__tech-list">
+                                            <span class="portfolio-tech-tag">Next.js</span>
+                                            <span class="portfolio-tech-tag">Ethereum</span>
+                                            <span class="portfolio-tech-tag">IPFS</span>
+                                            <span class="portfolio-tech-tag">Tailwind CSS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="portfolio-slider__slide">
+                            <div class="portfolio-slide">
+                                <div class="portfolio-slide__image-container">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='grad3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f97316;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23ec4899;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23grad3)' /%3E%3Ctext x='400' y='300' text-anchor='middle' fill='white' font-size='48' font-family='Arial, sans-serif'%3ECrypto Wallet%3C/text%3E%3C/svg%3E" alt="Crypto Wallet" class="portfolio-slide__image" />
+                                    <div class="portfolio-slide__overlay">
+                                        <div class="portfolio-slide__badges">
+                                            <span class="portfolio-badge portfolio-badge--category">Mobile Application</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="portfolio-slide__content">
+                                    <div class="portfolio-slide__header">
+                                        <h3 class="portfolio-slide__title">Crypto Wallet Interface</h3>
+                                        <p class="portfolio-slide__description">
+                                            Intuitive and secure cryptocurrency wallet with multi-chain support, staking features, and beautiful UI/UX design.
+                                        </p>
+                                    </div>
+                                    <div class="portfolio-slide__technologies">
+                                        <div class="portfolio-slide__tech-list">
+                                            <span class="portfolio-tech-tag">React Native</span>
+                                            <span class="portfolio-tech-tag">Web3</span>
+                                            <span class="portfolio-tech-tag">Redux</span>
+                                            <span class="portfolio-tech-tag">Styled Components</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Arrows -->
+                    <button class="portfolio-slider__arrow portfolio-slider__arrow--prev" id="prevSlide">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <button class="portfolio-slider__arrow portfolio-slider__arrow--next" id="nextSlide">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+
+                    <!-- Dots Navigation -->
+                    <div class="portfolio-slider__dots" id="sliderDots">
+                        <button class="portfolio-slider__dot active" data-slide="0"></button>
+                        <button class="portfolio-slider__dot" data-slide="1"></button>
+                        <button class="portfolio-slider__dot" data-slide="2"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NFT Showcase -->
+        <section id="explore" class="nft-showcase">
+            <div class="nft-showcase__container">
+                <div class="nft-showcase__header">
+                    <h2 class="section-title">Featured Collections</h2>
+                    <p class="section-description">Explore curated digital assets from top creators around the world.</p>
+                </div>
+
+                <div class="nft-grid">
+                    <div class="nft-card" data-delay="0.1">
+                        <div class="nft-card__container">
+                            <div class="nft-card__image-container">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='nft1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23a855f7;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23ec4899;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23nft1)' /%3E%3Ccircle cx='200' cy='200' r='100' fill='white' opacity='0.2' /%3E%3Ctext x='200' y='210' text-anchor='middle' fill='white' font-size='24' font-family='Arial, sans-serif'%3ECosmic%3C/text%3E%3C/svg%3E" alt="Cosmic Dreamers #4281" class="nft-card__image" />
+                                <div class="nft-card__overlay">
+                                    <button class="nft-card__button">View Details</button>
+                                </div>
+                                <div class="nft-card__badge">Art</div>
+                            </div>
+                            <div class="nft-card__content">
+                                <h3 class="nft-card__title">Cosmic Dreamers #4281</h3>
+                                <p class="nft-card__creator">by 0xArtist</p>
+                                <div class="nft-card__pricing">
+                                    <span class="nft-card__price">2.4 ETH</span>
+                                    <span class="nft-card__last-sale">Last Sale: 1.2 ETH</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nft-card" data-delay="0.2">
+                        <div class="nft-card__container">
+                            <div class="nft-card__image-container">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='nft2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2360a5fa;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23a855f7;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23nft2)' /%3E%3Cpolygon points='200,100 300,300 100,300' fill='white' opacity='0.2' /%3E%3Ctext x='200' y='210' text-anchor='middle' fill='white' font-size='24' font-family='Arial, sans-serif'%3EDigital%3C/text%3E%3C/svg%3E" alt="Digital Soul #142" class="nft-card__image" />
+                                <div class="nft-card__overlay">
+                                    <button class="nft-card__button">View Details</button>
+                                </div>
+                                <div class="nft-card__badge">Digital</div>
+                            </div>
+                            <div class="nft-card__content">
+                                <h3 class="nft-card__title">Digital Soul #142</h3>
+                                <p class="nft-card__creator">by MetaCreator</p>
+                                <div class="nft-card__pricing">
+                                    <span class="nft-card__price">1.8 ETH</span>
+                                    <span class="nft-card__last-sale">Last Sale: 0.9 ETH</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nft-card" data-delay="0.3">
+                        <div class="nft-card__container">
+                            <div class="nft-card__image-container">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='nft3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f97316;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23ec4899;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23nft3)' /%3E%3Crect x='150' y='150' width='100' height='100' fill='white' opacity='0.2' /%3E%3Ctext x='200' y='210' text-anchor='middle' fill='white' font-size='24' font-family='Arial, sans-serif'%3ENeon%3C/text%3E%3C/svg%3E" alt="Neon Genesis #78" class="nft-card__image" />
+                                <div class="nft-card__overlay">
+                                    <button class="nft-card__button">View Details</button>
+                                </div>
+                                <div class="nft-card__badge">Neon</div>
+                            </div>
+                            <div class="nft-card__content">
+                                <h3 class="nft-card__title">Neon Genesis #78</h3>
+                                <p class="nft-card__creator">by CryptoVisionary</p>
+                                <div class="nft-card__pricing">
+                                    <span class="nft-card__price">3.2 ETH</span>
+                                    <span class="nft-card__last-sale">Last Sale: 2.1 ETH</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nft-card" data-delay="0.4">
+                        <div class="nft-card__container">
+                            <div class="nft-card__image-container">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='nft4' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%234ade80;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2360a5fa;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23nft4)' /%3E%3Cellipse cx='200' cy='200' rx='80' ry='120' fill='white' opacity='0.2' /%3E%3Ctext x='200' y='210' text-anchor='middle' fill='white' font-size='20' font-family='Arial, sans-serif'%3EAbstract%3C/text%3E%3C/svg%3E" alt="Abstract Realms #2109" class="nft-card__image" />
+                                <div class="nft-card__overlay">
+                                    <button class="nft-card__button">View Details</button>
+                                </div>
+                                <div class="nft-card__badge">Abstract</div>
+                            </div>
+                            <div class="nft-card__content">
+                                <h3 class="nft-card__title">Abstract Realms #2109</h3>
+                                <p class="nft-card__creator">by BlockchainArtist</p>
+                                <div class="nft-card__pricing">
+                                    <span class="nft-card__price">1.5 ETH</span>
+                                    <span class="nft-card__last-sale">Last Sale: 0.8 ETH</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nft-showcase__cta">
+                    <button class="btn btn--outline-glass">
+                        View All Collections
+                        <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="cta__container">
+                <div class="cta__card">
+                    <div class="cta__content">
+                        <div class="cta__text">
+                            <h2 class="cta__title">
+                                Ready to join the Web3 revolution?
+                            </h2>
+                            <p class="cta__description">
+                                Get early access to our platform and be part of the next generation of the internet.
+                            </p>
+                        </div>
+
+                        <button class="btn btn--cta">Join Waitlist</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer__container">
+                <div class="footer__grid">
+                    <div class="footer__brand">
+                        <a href="#" class="footer__logo">
+                            <svg class="footer__logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/>
+                            </svg>
+                            <span class="footer__logo-text">NEXUS3</span>
+                        </a>
+                        <p class="footer__tagline">Redefining digital ownership in the Web3 era.</p>
+                    </div>
+
+                    <div class="footer__column">
+                        <h3 class="footer__column-title">Product</h3>
+                        <ul class="footer__links">
+                            <li><a href="#features" class="footer__link">Features</a></li>
+                            <li><a href="#roadmap" class="footer__link">Roadmap</a></li>
+                            <li><a href="#pricing" class="footer__link">Pricing</a></li>
+                            <li><a href="#faq" class="footer__link">FAQ</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer__column">
+                        <h3 class="footer__column-title">Resources</h3>
+                        <ul class="footer__links">
+                            <li><a href="#docs" class="footer__link">Documentation</a></li>
+                            <li><a href="#tutorials" class="footer__link">Tutorials</a></li>
+                            <li><a href="#blog" class="footer__link">Blog</a></li>
+                            <li><a href="#support" class="footer__link">Support</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer__column">
+                        <h3 class="footer__column-title">Company</h3>
+                        <ul class="footer__links">
+                            <li><a href="#about" class="footer__link">About</a></li>
+                            <li><a href="#careers" class="footer__link">Careers</a></li>
+                            <li><a href="#contact" class="footer__link">Contact</a></li>
+                            <li><a href="#press" class="footer__link">Press</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer__bottom">
+                    <p class="footer__copyright">© 2025 NEXUS3. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Wallet Connection Logic
+        let walletState = {
+            connected: false,
+            connecting: false,
+            address: null
+        };
+
+        const walletButton = document.getElementById('walletButton');
+        const walletText = document.getElementById('walletText');
+
+        function connectWallet() {
+            if (walletState.connecting) return;
+
+            walletState.connecting = true;
+            walletButton.classList.add('wallet-button--connecting');
+            walletText.textContent = 'Connecting...';
+
+            // Simulate wallet connection
+            setTimeout(() => {
+                walletState.connected = true;
+                walletState.connecting = false;
+                walletState.address = '0x' + Math.random().toString(16).substr(2, 8);
+                
+                walletButton.classList.remove('wallet-button--connecting');
+                walletButton.classList.add('wallet-button--connected');
+                walletText.textContent = `Connected ${walletState.address.slice(0, 6)}...`;
+            }, 1000);
+        }
+
+        walletButton.addEventListener('click', connectWallet);
+
+        // Crypto Ticker Data
+        const cryptoData = [
+            { symbol: 'BTC', price: 68423.12, change: 2.4, name: 'Bitcoin' },
+            { symbol: 'ETH', price: 3521.87, change: -1.2, name: 'Ethereum' },
+            { symbol: 'SOL', price: 142.56, change: 5.7, name: 'Solana' },
+            { symbol: 'ADA', price: 0.58, change: 0.8, name: 'Cardano' },
+            { symbol: 'DOT', price: 7.23, change: -0.5, name: 'Polkadot' }
+        ];
+
+        function formatPrice(price) {
+            return price.toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function formatChange(change) {
+            return `${change >= 0 ? '+' : ''}${change.toFixed(1)}%`;
+        }
+
+        function updateCryptoTicker() {
+            const ticker = document.getElementById('cryptoTicker');
+            const tickerContent = [...cryptoData, ...cryptoData].map(crypto => {
+                const changeClass = crypto.change >= 0 ? 'change--positive' : 'change--negative';
+                const changeIcon = crypto.change >= 0 ? '↑' : '↓';
+                
+                return `
+                    <div class="ticker__item">
+                        <span class="ticker__symbol">${crypto.symbol}</span>
+                        <span class="ticker__price">$${formatPrice(crypto.price)}</span>
+                        <span class="ticker__change ${changeClass}">
+                            ${changeIcon} ${formatChange(crypto.change)}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+            
+            ticker.innerHTML = tickerContent;
+        }
+
+        // Update crypto prices periodically
+        function updatePrices() {
+            cryptoData.forEach(crypto => {
+                const priceChange = (Math.random() - 0.5) * 0.01;
+                const changeVariation = (Math.random() - 0.5) * 0.4;
+                
+                crypto.price *= (1 + priceChange);
+                crypto.change += changeVariation;
+            });
+            
+            updateCryptoTicker();
+        }
+
+        // Initialize crypto ticker
+        updateCryptoTicker();
+        setInterval(updatePrices, 5000);
+
+        // Portfolio Slider Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.portfolio-slider__slide');
+        const dots = document.querySelectorAll('.portfolio-slider__dot');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Show current slide
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            const next = (currentSlide + 1) % totalSlides;
+            showSlide(next);
+        }
+
+        function prevSlide() {
+            const prev = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(prev);
+        }
+
+        // Portfolio slider event listeners
+        document.getElementById('nextSlide').addEventListener('click', nextSlide);
+        document.getElementById('prevSlide').addEventListener('click', prevSlide);
+
+        // Dot navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+
+        // Auto-play portfolio slider
+        setInterval(nextSlide, 5000);
+
+        // Three.js Hero Canvas
+        function initHeroCanvas() {
+            const canvas = document.getElementById('heroCanvas');
+            if (!canvas || !window.THREE) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            canvas.appendChild(renderer.domElement);
+
+            // Create particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particleCount = 2000;
+            const posArray = new Float32Array(particleCount * 3);
+
+            for (let i = 0; i < particleCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 15;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.02,
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            // Add lights
+            const purpleLight = new THREE.PointLight(0x9c27b0, 10, 20);
+            purpleLight.position.set(-5, 3, 5);
+            scene.add(purpleLight);
+
+            const pinkLight = new THREE.PointLight(0xe91e63, 10, 20);
+            pinkLight.position.set(5, -3, 5);
+            scene.add(pinkLight);
+
+            camera.position.z = 5;
+
+            // Animation loop
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                particlesMesh.rotation.y += 0.0005;
+                particlesMesh.rotation.x += 0.0002;
+                
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            // Handle resize
+            function handleResize() {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+
+            window.addEventListener('resize', handleResize);
+        }
+
+        // Intersection Observer for animations
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.dataset.delay || 0;
+                        setTimeout(() => {
+                            entry.target.classList.add('animate');
+                        }, delay * 1000);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe feature cards
+            document.querySelectorAll('.feature-card').forEach(card => {
+                observer.observe(card);
+            });
+
+            // Observe NFT cards
+            document.querySelectorAll('.nft-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initHeroCanvas();
+            initScrollAnimations();
+            initSmoothScrolling();
+        });
+
+        // Handle reduced motion preference
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.style.setProperty('--transition-fast', '0ms');
+            document.documentElement.style.setProperty('--transition-normal', '0ms');
+            document.documentElement.style.setProperty('--transition-slow', '0ms');
+        }
+    </script>
+</body>
+</html>
