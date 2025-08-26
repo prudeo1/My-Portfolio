@@ -7,7 +7,7 @@ import CryptoTicker from "@/components/crypto-ticker"
 import HeroCanvas from "@/components/hero-canvas"
 import NftShowcase from "@/components/nft-showcase"
 import CursorEffect from "@/components/cursor-effect"
-import PortfolioSlider from "@/components/portfolio-slider"
+// import PortfolioSlider from "@/components/portfolio-slider"
 import type { JSX } from "react/jsx-runtime" // Import JSX to fix the undeclared variable error
 
 // TypeScript interfaces
@@ -28,32 +28,32 @@ interface FooterColumn {
   links: string[]
 }
 
-export default function Home(): JSX.Element {
-  const [walletState, setWalletState] = useState<WalletState>({
-    connected: false,
-    connecting: false,
-  })
-  const heroRef = useRef<HTMLDivElement>(null)
+// export default function Home(): JSX.Element {
+//   const [walletState, setWalletState] = useState<WalletState>({
+//     connected: false,
+//     connecting: false,
+//   })
+  // const heroRef = useRef<HTMLDivElement>(null)
 
-  const connectWallet = useCallback((): void => {
-    setWalletState((prev) => ({ ...prev, connecting: true }))
+  // const connectWallet = useCallback((): void => {
+  //   setWalletState((prev) => ({ ...prev, connecting: true }))
 
-    // Simulate wallet connection
-    setTimeout(() => {
-      setWalletState({
-        connected: true,
-        connecting: false,
-        address: "" + Math.random().toString(16).substr(2, 8)
-      })
-    })
-  }, [])
+  //   // Simulate wallet connection
+  //   setTimeout(() => {
+  //     setWalletState({
+  //       connected: true,
+  //       connecting: false,
+  //       address: "" + Math.random().toString(16).substr(2, 8)
+  //     })
+  //   })
+  // }, [])
 
   const features: FeatureItem[] = [
-    {
-      icon: <Wallet className="feature-icon feature-icon--purple" />,
-      title: "Secure Wallet Integration",
-      description: "Connect your preferred wallet with enterprise-grade security protocols.",
-    },
+    // {
+    //   icon: <Wallet className="feature-icon feature-icon--purple" />,
+    //   title: "Secure Wallet Integration",
+    //   description: "Connect your preferred wallet with enterprise-grade security protocols.",
+    // },
     {
       icon: <Layers className="feature-icon feature-icon--pink" />,
       title: "Multi-chain Support",
@@ -122,22 +122,22 @@ export default function Home(): JSX.Element {
             ))}
           </nav>
 
-          <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
+          {/* <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
             <Button
-              onClick={connectWallet}
-              disabled={walletState.connecting}
-              variant="outline"
-              className={`wallet-button ${walletState.connected ? "wallet-button--connected" : ""} ${walletState.connecting ? "wallet-button--connecting" : ""}`}
-            >
-              <span className="wallet-button__overlay" />
-              <Wallet className="wallet-button__icon" />
-              {walletState.connecting
-                ? "Connecting..."
-                : walletState.connected
-                  ? `Connected ${walletState.address?.slice(0, 6)}...`
-                  : "Connect Wallet"}
+            //   onClick={connectWallet}
+            //   disabled={walletState.connecting}
+            //   variant="outline"
+            //   className={`wallet-button ${walletState.connected ? "wallet-button--connected" : ""} ${walletState.connecting ? "wallet-button--connecting" : ""}`}
+            // >
+            //   <span className="wallet-button__overlay" />
+            //   <Wallet className="wallet-button__icon" />
+            //   {walletState.connecting
+            //     ? "Connecting..."
+            //     : walletState.connected
+            //       ? `Connected ${walletState.address?.slice(0, 6)}...`
+            //       : "Connect Wallet"}
             </Button>
-          </motion.div>
+          </motion.div> */}
         </div>
       </header>
 
@@ -299,6 +299,10 @@ export default function Home(): JSX.Element {
           </motion.div>
         </div>
       </section>
+
+
+
+      
 
       {/* NFT Showcase */}
       <section id="explore" className="nft-showcase">

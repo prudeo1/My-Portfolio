@@ -9,6 +9,10 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a855f7'><path d='M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z'/></svg>">
     
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+
+
     <!-- Three.js CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     
@@ -1732,6 +1736,10 @@
             border-width: 0;
         }
     </style>
+
+<!------ MAIN PAGE--- -->
+
+
 </head>
 <body>
     <main class="main-container">
@@ -1751,18 +1759,19 @@
                     <a href="#features" class="header__nav-link">Features</a>
                     <a href="#portfolio" class="header__nav-link">Portfolio</a>
                     <a href="#explore" class="header__nav-link">Explore</a>
-                    <a href="#footer__container" class="header__nav-link">Contact Us</a>
+                    <a href="#contact_us" class="header__nav-link">Contact Us</a>
 
                     <!-- <a href="#roadmap" class="header__nav-link">Roadmap</a>
                     <a href="#team" class="header__nav-link">Team</a> -->
                 </nav>
-
-                <button class="wallet-button" id="walletButton">
-                    <svg class="wallet-button__icon" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M21 18v1a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v1M16 10h2a2 2 0 012 2v2a2 2 0 01-2 2h-2m-4-6h4v6h-4z"/>
-                    </svg>
-                    <span id="walletText">Connect With Us</span>
-                </button>
+                
+                    <button class="wallet-button" id="walletButton">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart-fill" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/>
+                          </svg>
+                        <span id="walletText">Leave a Like</span>
+                    </button>
+            
             </div>
         </header>
 
@@ -1816,8 +1825,8 @@
             </div>
 
             <div class="hero__scroll-indicator">
-                <span class="scroll-text">Scroll to explore</span>
-                <svg class="scroll-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <span class="scroll-text" style="font-size: large;">Scroll to explore</span>
+                <svg class="scroll-icon" width="100" height="100" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M7 10l5 5 5-5z"/>
                 </svg>
             </div>
@@ -1852,41 +1861,41 @@
 
                 <div class="features__grid">
                     <div class="feature-card" data-delay="0.1">
-                        <div class="feature-card__icon">
+                        <!-- <div class="feature-card__icon">
                             <svg class="feature-icon feature-icon--purple" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M21 18v1a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v1M16 10h2a2 2 0 012 2v2a2 2 0 01-2 2h-2m-4-6h4v6h-4z"/>
                             </svg>
-                        </div>
+                        </div> -->
                         <h3 class="feature-card__title">Fast Execution</h3>
                         <p class="feature-card__description">Giving you a fast delivery because we prioritize speed</p>
                     </div>
 
                     <div class="feature-card" data-delay="0.25">
-                        <div class="feature-card__icon">
+                        <!-- <div class="feature-card__icon">
                             <svg class="feature-icon feature-icon--pink" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0m-15 0H3m16.5 0H21m-1.5 0H12m-8.457 3.077l1.41-.513m14.095-5.13l1.41-.513M5.106 17.785l1.15-.964m11.49-9.642l1.149-.964M7.501 19.795l.75-1.3m7.5-12.99l.75-1.3m-6.063 16.658l.26-1.477m2.605-14.772l.26-1.477m0 17.726l-.26-1.477M10.698 4.614l-.26-1.477M16.5 19.794l-.75-1.299M7.5 4.205L12 12m6.894 5.785l-1.149-.964M6.256 7.178l-1.15-.964m15.352 8.864l-1.41-.513M4.954 9.435l-1.41-.514M12.002 12l-3.75 6.495a7.5 7.5 0 006.495 3.75L12.002 12z"/>
                             </svg>
-                        </div>
+                        </div> -->
                         <h3 class="feature-card__title">Effeciency</h3>
                         <p class="feature-card__description">Not just delivering on time, we give a neat and responsive execution</p>
                     </div>
 
                     <div class="feature-card" data-delay="0.4">
-                        <div class="feature-card__icon">
+                        <!-- <div class="feature-card__icon">
                             <svg class="feature-icon feature-icon--blue" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M6 3v2.25M18 3v2.25M3 9.75h18m-18 0v8.25a2.25 2.25 0 002.25 2.25h13.5A2.25 2.25 0 0021 18V9.75M3 9.75V6a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 6v3.75m-16.5 0h16.5"/>
                             </svg>
-                        </div>
+                        </div> -->
                         <h3 class="feature-card__title">Promotion</h3>
                         <p class="feature-card__description">Regardless of your business, we've go promotional strategies to get you seen by thousands of people</p>
                     </div>
 
                     <div class="feature-card" data-delay="0.55">
-                        <div class="feature-card__icon">
+                        <!-- <div class="feature-card__icon">
                             <svg class="feature-icon feature-icon--orange" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/>
                             </svg>
-                        </div>
+                        </div> -->
                         <h3 class="feature-card__title">Partnership</h3>
                         <p class="feature-card__description">Most business with brilliant ideas, due to lack of proper collaboration, and we're here tofix that</p>
                     </div>
@@ -1900,7 +1909,7 @@
                 <div class="portfolio__header">
                     <h2 class="section-title">Previous Work</h2>
                     <p class="section-description">
-                        Explore our portfolio of innovative Web3 projects, showcasing cutting-edge blockchain solutions and decentralized applications that push the boundaries of what's possible.
+                        Explore My portfolio of innovative Web3 projects, showcasing cutting-edge blockchain solutions and decentralized applications that push the boundaries of what's possible.
                     </p>
                 </div>
 
@@ -1910,58 +1919,59 @@
                         <div class="portfolio-slider__slide active">
                             <div class="portfolio-slide">
                                 <div class="portfolio-slide__image-container">
-                                    <img src="images/cookie.png" alt="DeFi Trading Platform" class="portfolio-slide__image" />
+                                    <img src="images/Toon_shot.png" alt="DeFi Trading Platform" class="portfolio-slide__image" />
                                     <div class="portfolio-slide__overlay">
                                         <div class="portfolio-slide__badges">
+                                            <a href="">
                                             <span class="portfolio-badge portfolio-badge--featured">Featured</span>
-                                            <span class="portfolio-badge portfolio-badge--category">Web3 Application</span>
+                                            <span class="portfolio-badge portfolio-badge--category">Web3 Project</span>
+                                        </a>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="portfolio-slide__content">
                                     <div class="portfolio-slide__header">
-                                        <h3 class="portfolio-slide__title">DeFi Trading Platform</h3>
+                                        <h3 class="portfolio-slide__title">DeFi Platform</h3>
                                         <p class="portfolio-slide__description">
-                                            A comprehensive decentralized trading platform with advanced charting, portfolio management, and yield farming capabilities.
+                                            A <span style="color: #60a5fa;">Web3</span> project specializing in staking, crypto cards, and AI. With broad experience, nurtured the community, ensuring every user’s voice was heard and addressed. I tirelessly contributed on the backend by promoting and growing the community to over <span style="color: #60a5fa;">37k followers</span>.
                                         </p>
                                     </div>
                                     <div class="portfolio-slide__technologies">
                                         <div class="portfolio-slide__tech-list">
-                                            <span class="portfolio-tech-tag">React</span>
-                                            <span class="portfolio-tech-tag">Web3.js</span>
-                                            <span class="portfolio-tech-tag">Solidity</span>
-                                            <span class="portfolio-tech-tag">TypeScript</span>
+                                            <span class="portfolio-tech-tag">Community Manager</span>
+                                            <span class="portfolio-tech-tag">Promoter</span>
+
+                                     
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
+                        
+
                         <!-- Slide 2 -->
                         <div class="portfolio-slider__slide">
                             <div class="portfolio-slide">
                                 <div class="portfolio-slide__image-container">
-                                    <img src=" width='800' height='600' viewBox='0 0 800 600'et='0%25' style='; width='800' height='600' fill='url(%23grad2)' /%3E%3Ctext x='400' y='300' text-anchor='middle' fill='white' font-size='48' font-family='Aralt="NFT Marketplace" class="portfolio-slide__image" />
+                                    <img src="images/sp3nd.png"NFT Marketplace" class="portfolio-slide__image" />
                                     <div class="portfolio-slide__overlay">
                                         <div class="portfolio-slide__badges">
                                             <span class="portfolio-badge portfolio-badge--featured">Featured</span>
-                                            <span class="portfolio-badge portfolio-badge--category">Blockchain Platform</span>
+                                            <span class="portfolio-badge portfolio-badge--category">Web3 Platform</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="portfolio-slide__content">
                                     <div class="portfolio-slide__header">
-                                        <h3 class="portfolio-slide__title">NFT Marketplace</h3>
+                                        <h3 class="portfolio-slide__title">Web3 Marketplace</h3>
                                         <p class="portfolio-slide__description">
-                                            Full-featured NFT marketplace with minting, trading, and auction functionality. Built with cutting-edge Web3 technologies.
+                                            SP3ND is a platform that lets you shop online (like on Amazon) using stablecoins such as <span style="color: #60a5fa;">USDC</span> and <span style="color: #60a5fa;">SOL</span>, making crypto spending simple, fast, and private.
                                         </p>
                                     </div>
                                     <div class="portfolio-slide__technologies">
                                         <div class="portfolio-slide__tech-list">
-                                            <span class="portfolio-tech-tag">Next.js</span>
-                                            <span class="portfolio-tech-tag">Ethereum</span>
-                                            <span class="portfolio-tech-tag">IPFS</span>
-                                            <span class="portfolio-tech-tag">Tailwind CSS</span>
+                                            <span class="portfolio-tech-tag">SP3ND Ambassador</span>
                                         </div>
                                     </div>
                                 </div>
@@ -1972,26 +1982,24 @@
                         <div class="portfolio-slider__slide">
                             <div class="portfolio-slide">
                                 <div class="portfolio-slide__image-container">
-                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='grad3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f97316;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23ec4899;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23grad3)' /%3E%3Ctext x='400' y='300' text-anchor='middle' fill='white' font-size='48' font-family='Arial, sans-serif'%3ECrypto Wallet%3C/text%3E%3C/svg%3E" alt="Crypto Wallet" class="portfolio-slide__image" />
+                                    <img src="images/HEDG.png" alt="Crypto Wallet" class="portfolio-slide__image" />
                                     <div class="portfolio-slide__overlay">
                                         <div class="portfolio-slide__badges">
-                                            <span class="portfolio-badge portfolio-badge--category">Mobile Application</span>
+                                            <span class="portfolio-badge portfolio-badge--category">Meme Coin</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="portfolio-slide__content">
                                     <div class="portfolio-slide__header">
-                                        <h3 class="portfolio-slide__title">Crypto Wallet Interface</h3>
+                                        <h3 class="portfolio-slide__title">Meme Coin Project</h3>
                                         <p class="portfolio-slide__description">
-                                            Intuitive and secure cryptocurrency wallet with multi-chain support, staking features, and beautiful UI/UX design.
+                                            A meme coin project built on the core values of <span style="color: rgb(208, 74, 74);">speed</span>, <span style="color: #6391c8;">transparency</span>, and <span style="color: #4ade80;">community engagement</span>. Through consistent growth and strong user support, the project successfully reached a market cap of over $<span style="color: #55c792;">150K</span>, demonstrating both scalability and investor confidence.
                                         </p>
                                     </div>
                                     <div class="portfolio-slide__technologies">
                                         <div class="portfolio-slide__tech-list">
-                                            <span class="portfolio-tech-tag">React Native</span>
-                                            <span class="portfolio-tech-tag">Web3</span>
-                                            <span class="portfolio-tech-tag">Redux</span>
-                                            <span class="portfolio-tech-tag">Styled Components</span>
+                                            <span class="portfolio-tech-tag">Developer</span>
+                                            <span class="portfolio-tech-tag">Ambassador</span>
                                         </div>
                                     </div>
                                 </div>
@@ -2018,73 +2026,90 @@
                         <button class="portfolio-slider__dot" data-slide="2"></button>
                     </div>
                 </div>
+
+                <div class="nft-showcase__cta">
+                    <a href="https://x.com/Real__Mr_P" style="text-decoration: none;">
+                        <button class="btn btn--outline-glass">
+                            View All Collections
+                            <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                            </svg>
+                        </button>
+                    </a>    
+                </div>
             </div>
         </section>
+        
 
-        <!-- NFT Showcase -->
+<!-- ------PROJECT SHOWCASE ------ -->
+
+
         <section id="explore" class="nft-showcase">
             <div class="nft-showcase__container">
                 <div class="nft-showcase__header">
-                    <h2 class="section-title">Featured Collections</h2>
-                    <p class="section-description">Explore curated digital assets from top creators around the world.</p>
+                    <h2 class="section-title">Project Collections</h2>
+                    <p class="section-description">Explore my previous jaw dropping projects</p>
                 </div>
 
+<!-- FIRST ROW -->
                 <div class="nft-grid">
                     <div class="nft-card" data-delay="0.1">
                         <div class="nft-card__container">
                             <div class="nft-card__image-container">
-                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='nft1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23a855f7;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23ec4899;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23nft1)' /%3E%3Ccircle cx='200' cy='200' r='100' fill='white' opacity='0.2' /%3E%3Ctext x='200' y='210' text-anchor='middle' fill='white' font-size='24' font-family='Arial, sans-serif'%3ECosmic%3C/text%3E%3C/svg%3E" alt="Cosmic Dreamers #4281" class="nft-card__image" />
+                                <img src="images/cookie.png" alt="Cosmic Dreamers #4281" class="nft-card__image" />
                                 <div class="nft-card__overlay">
                                     <button class="nft-card__button">View Details</button>
                                 </div>
-                                <div class="nft-card__badge">Art</div>
+                                <!-- <div class="nft-card__badge">Art</div> -->
                             </div>
                             <div class="nft-card__content">
-                                <h3 class="nft-card__title">Cosmic Dreamers #4281</h3>
-                                <p class="nft-card__creator">by 0xArtist</p>
+                                <h3 class="nft-card__title">Cookie Meme</h3>
+                                <p class="nft-card__creator">A meme coin built on community</p>
                                 <div class="nft-card__pricing">
-                                    <span class="nft-card__price">2.4 ETH</span>
-                                    <span class="nft-card__last-sale">Last Sale: 1.2 ETH</span>
+                                    <span class="nft-card__price">Solana</span>
+                                    <span class="nft-card__last-sale">Launched on: Pump.fun</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+
+                    
                     <div class="nft-card" data-delay="0.2">
                         <div class="nft-card__container">
                             <div class="nft-card__image-container">
-                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='nft2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2360a5fa;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23a855f7;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23nft2)' /%3E%3Cpolygon points='200,100 300,300 100,300' fill='white' opacity='0.2' /%3E%3Ctext x='200' y='210' text-anchor='middle' fill='white' font-size='24' font-family='Arial, sans-serif'%3EDigital%3C/text%3E%3C/svg%3E" alt="Digital Soul #142" class="nft-card__image" />
+                                <img src="images/GOLF.png" alt="Digital Soul #142" class="nft-card__image" />
                                 <div class="nft-card__overlay">
                                     <button class="nft-card__button">View Details</button>
                                 </div>
-                                <div class="nft-card__badge">Digital</div>
+                                <!-- <div class="nft-card__badge">Digital</div> -->
                             </div>
                             <div class="nft-card__content">
-                                <h3 class="nft-card__title">Digital Soul #142</h3>
-                                <p class="nft-card__creator">by MetaCreator</p>
+                                <h3 class="nft-card__title">Golf Club</h3>
+                                <p class="nft-card__creator">A club of the elites</p>
                                 <div class="nft-card__pricing">
-                                    <span class="nft-card__price">1.8 ETH</span>
-                                    <span class="nft-card__last-sale">Last Sale: 0.9 ETH</span>
+                                    <span class="nft-card__price">Club</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+                    
                     <div class="nft-card" data-delay="0.3">
                         <div class="nft-card__container">
                             <div class="nft-card__image-container">
-                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='nft3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f97316;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23ec4899;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23nft3)' /%3E%3Crect x='150' y='150' width='100' height='100' fill='white' opacity='0.2' /%3E%3Ctext x='200' y='210' text-anchor='middle' fill='white' font-size='24' font-family='Arial, sans-serif'%3ENeon%3C/text%3E%3C/svg%3E" alt="Neon Genesis #78" class="nft-card__image" />
+                                <img src="images/iglinks.png" alt="Neon Genesis #78" class="nft-card__image" />
                                 <div class="nft-card__overlay">
                                     <button class="nft-card__button">View Details</button>
                                 </div>
-                                <div class="nft-card__badge">Neon</div>
+                                <!-- <div class="nft-card__badge">Neon</div> -->
                             </div>
                             <div class="nft-card__content">
-                                <h3 class="nft-card__title">Neon Genesis #78</h3>
-                                <p class="nft-card__creator">by CryptoVisionary</p>
+                                <h3 class="nft-card__title">Iglinks Concept</h3>
+                                <p class="nft-card__creator">A GLobal investment Company</p>
                                 <div class="nft-card__pricing">
-                                    <span class="nft-card__price">3.2 ETH</span>
-                                    <span class="nft-card__last-sale">Last Sale: 2.1 ETH</span>
+                                    <span class="nft-card__price">Company</span>
+                                    <span class="nft-card__last-sale">Operation: Global</span>
                                 </div>
                             </div>
                         </div>
@@ -2093,50 +2118,223 @@
                     <div class="nft-card" data-delay="0.4">
                         <div class="nft-card__container">
                             <div class="nft-card__image-container">
-                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='nft4' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%234ade80;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2360a5fa;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23nft4)' /%3E%3Cellipse cx='200' cy='200' rx='80' ry='120' fill='white' opacity='0.2' /%3E%3Ctext x='200' y='210' text-anchor='middle' fill='white' font-size='20' font-family='Arial, sans-serif'%3EAbstract%3C/text%3E%3C/svg%3E" alt="Abstract Realms #2109" class="nft-card__image" />
+                                <img src="images/purple.png" alt="Abstract Realms #2109" class="nft-card__image" />
                                 <div class="nft-card__overlay">
                                     <button class="nft-card__button">View Details</button>
                                 </div>
-                                <div class="nft-card__badge">Abstract</div>
+                                <!-- <div class="nft-card__badge">Abstract</div> -->
                             </div>
                             <div class="nft-card__content">
-                                <h3 class="nft-card__title">Abstract Realms #2109</h3>
-                                <p class="nft-card__creator">by BlockchainArtist</p>
+                                <h3 class="nft-card__title">A Portfolio Site</h3>
+                                <p class="nft-card__creator">A portflio Site</p>
                                 <div class="nft-card__pricing">
-                                    <span class="nft-card__price">1.5 ETH</span>
-                                    <span class="nft-card__last-sale">Last Sale: 0.8 ETH</span>
+                                    <span class="nft-card__price">Portfolio</span>
+                                    <!-- <span class="nft-card__last-sale">Last Sale: 0.8 ETH</span> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+<!-- SECOND ROW -->
+                    <div class="nft-card" data-delay="0.2">
+                        <div class="nft-card__container">
+                            <div class="nft-card__image-container">
+                                <img src="images/jesica.png" alt="Digital Soul #142" class="nft-card__image" />
+                                <div class="nft-card__overlay">
+                                    <button class="nft-card__button">View Details</button>
+                                </div>
+                                <!-- <div class="nft-card__badge">Digital</div> -->
+                            </div>
+                            <div class="nft-card__content">
+                                <h3 class="nft-card__title">Personal Brand</h3>
+                                <p class="nft-card__creator">A Personal brand and portflio</p>
+                                <div class="nft-card__pricing">
+                                    <span class="nft-card__price">Business</span>
+                                    <!-- <span class="nft-card__last-sale">Last Sale: 0.9 ETH</span> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+
+                    
+
+                    <div class="nft-card" data-delay="0.3">
+                        <div class="nft-card__container">
+                            <div class="nft-card__image-container">
+                                <img src="images/Strategy.png" alt="Neon Genesis #78" class="nft-card__image" />
+                                <div class="nft-card__overlay">
+                                    <button class="nft-card__button">View Details</button>
+                                </div>
+                                <!-- <div class="nft-card__badge">Neon</div> -->
+                            </div>
+                            <div class="nft-card__content">
+                                <h3 class="nft-card__title">Strategy</h3>
+                                <p class="nft-card__creator">A Development company for growth</p>
+                                <div class="nft-card__pricing">
+                                    <span class="nft-card__price">Business</span>
+                                    <!-- <span class="nft-card__last-sale">Last Sale: 2.1 ETH</span> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nft-card" data-delay="0.2">
+                        <div class="nft-card__container">
+                            <div class="nft-card__image-container">
+                                <img src="images/SBTC.png" alt="Digital Soul #142" class="nft-card__image" />
+                                <div class="nft-card__overlay">
+                                    <button class="nft-card__button">View Details</button>
+                                </div>
+                                <!-- <div class="nft-card__badge">Digital</div> -->
+                            </div>
+                            <div class="nft-card__content">
+                                <h3 class="nft-card__title">Sonic Bitcoin</h3>
+                                <p class="nft-card__creator">A meme coin Build for speed</p>
+                                <div class="nft-card__pricing">
+                                    <span class="nft-card__price">Solana</span>
+                                    <span class="nft-card__last-sale">Launched on: Pump.fun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+
+
+
+
+                    <div class="nft-card" data-delay="0.3">
+                        <div class="nft-card__container">
+                            <div class="nft-card__image-container">
+                                <img src="images/Tattoo.png" alt="Neon Genesis #78" class="nft-card__image" />
+                                <div class="nft-card__overlay">
+                                    <button class="nft-card__button">View Details</button>
+                                </div>
+                                <!-- <div class="nft-card__badge">Neon</div> -->
+                            </div>
+                            <div class="nft-card__content">
+                                <h3 class="nft-card__title">Tattoo Numbing</h3>
+                                <p class="nft-card__creator">An outstanding tattoo company</p>
+                                <div class="nft-card__pricing">
+                                    <span class="nft-card__price">Art</span>
+                                    <!-- <span class="nft-card__last-sale">Last Sale: 2.1 ETH</span> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+<!-- THIRD ROW  -->
+                    <div class="nft-card" data-delay="0.1">
+                        <div class="nft-card__container">
+                            <div class="nft-card__image-container">
+                                <img src="images/Furniture.png" class="nft-card__image" />
+                                <div class="nft-card__overlay">
+                                    <button class="nft-card__button">View Details</button>
+                                </div>
+                                <!-- <div class="nft-card__badge">Art</div> -->
+                            </div>
+                            <div class="nft-card__content">
+                                <h3 class="nft-card__title">Iglinks Properties</h3>
+                                <p class="nft-card__creator">One of the best Real Estate company</p>
+                                <div class="nft-card__pricing">
+                                    <span class="nft-card__price">Real Estate</span>
+                                    <span class="nft-card__last-sale">GLobal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="nft-card" data-delay="0.3">
+                        <div class="nft-card__container">
+                            <div class="nft-card__image-container">
+                                <img src="images/photograph.png" alt="Neon Genesis #78" class="nft-card__image" />
+                                <div class="nft-card__overlay">
+                                    <button class="nft-card__button">View Details</button>
+                                </div>
+                                <!-- <div class="nft-card__badge">Neon</div> -->
+                            </div>
+                            <div class="nft-card__content">
+                                <h3 class="nft-card__title">Iglinks Photoshot</h3>
+                                <p class="nft-card__creator">A photography Agency</p>
+                                <div class="nft-card__pricing">
+                                    <span class="nft-card__price">Agency</span>
+                                    <!-- <span class="nft-card__last-sale">Last Sale: 2.1 ETH</span> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+
+                    <div class="nft-card" data-delay="0.1">
+                        <div class="nft-card__container">
+                            <div class="nft-card__image-container">
+                                <img src="images/Business .png" alt="Cosmic Dreamers #4281" class="nft-card__image" />
+                                <div class="nft-card__overlay">
+                                    <button class="nft-card__button">View Details</button>
+                                </div>
+                                <!-- <div class="nft-card__badge">Art</div> -->
+                            </div>
+                            <div class="nft-card__content">
+                                <h3 class="nft-card__title">Businessr</h3>
+                                <p class="nft-card__creator">A Business Co-operation</p>
+                                <div class="nft-card__pricing">
+                                    <span class="nft-card__price">Business</span>
+                                    <!-- <span class="nft-card__last-sale">Last Sale: 1.2 ETH</span> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="nft-card" data-delay="0.2">
+                        <div class="nft-card__container">
+                            <div class="nft-card__image-container">
+                                <img src="images/Phone.png" alt="Digital Soul #142" class="nft-card__image" />
+                                <div class="nft-card__overlay">
+                                    <button class="nft-card__button">View Details</button>
+                                </div>
+                                <!-- <div class="nft-card__badge">Digital</div> -->
+                            </div>
+                            <div class="nft-card__content">
+                                <h3 class="nft-card__title">Phone Lunge</h3>
+                                <p class="nft-card__creator">A retail phone shop</p>
+                                <div class="nft-card__pricing">
+                                    <span class="nft-card__price">Gadget</span>
+                                    <!-- <span class="nft-card__last-sale">Last Sale: 0.9 ETH</span> -->
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="nft-showcase__cta">
-                    <button class="btn btn--outline-glass">
-                        View All Collections
-                        <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
-                        </svg>
-                    </button>
-                </div>
             </div>
         </section>
 
         <!-- CTA Section -->
-        <section class="cta">
+        <section class="cta" id="contact_us">
             <div class="cta__container">
                 <div class="cta__card">
                     <div class="cta__content">
                         <div class="cta__text">
                             <h2 class="cta__title">
-                                Ready to join the Web3 revolution?
+                                Ready to join the Web2 / Web3 revolution?
                             </h2>
                             <p class="cta__description">
                                 Get early access to our platform and be part of the next generation of the internet.
                             </p>
                         </div>
-
-                        <button class="btn btn--cta">Join Waitlist</button>
+                        <a href="https://x.com/Real__Mr_P" style="text-decoration: none;">
+                            <button class="btn btn--cta">Join Waitlist</button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -2151,44 +2349,42 @@
                             <svg class="footer__logo-icon" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/>
                             </svg>
-                            <span class="footer__logo-text">NEXUS3</span>
+                            <span class="footer__logo-text">MR P</span>
                         </a>
                         <p class="footer__tagline">Redefining digital ownership in the Web3 era.</p>
                     </div>
 
                     <div class="footer__column">
-                        <h3 class="footer__column-title">Product</h3>
+                        <h3 class="footer__column-title">Company</h3>
                         <ul class="footer__links">
                             <li><a href="#features" class="footer__link">Features</a></li>
-                            <li><a href="#roadmap" class="footer__link">Roadmap</a></li>
-                            <li><a href="#pricing" class="footer__link">Pricing</a></li>
-                            <li><a href="#faq" class="footer__link">FAQ</a></li>
+                            <li><a href="#roadmap" class="footer__link">contact us</a></li>
                         </ul>
                     </div>
 
                     <div class="footer__column">
                         <h3 class="footer__column-title">Resources</h3>
                         <ul class="footer__links">
-                            <li><a href="#docs" class="footer__link">Documentation</a></li>
-                            <li><a href="#tutorials" class="footer__link">Tutorials</a></li>
-                            <li><a href="#blog" class="footer__link">Blog</a></li>
-                            <li><a href="#support" class="footer__link">Support</a></li>
+                            <li><a href="#" class="footer__link">Development</a></li>
+                            <li><a href="#" class="footer__link">Promotion</a></li>
+                            <li><a href="#" class="footer__link">Shilling</a></li>
+                            <li><a href="#" class="footer__link">Support</a></li>
                         </ul>
                     </div>
 
                     <div class="footer__column">
-                        <h3 class="footer__column-title">Company</h3>
+                        <h3 class="footer__column-title">Sectors</h3>
                         <ul class="footer__links">
-                            <li><a href="#about" class="footer__link">About</a></li>
-                            <li><a href="#careers" class="footer__link">Careers</a></li>
-                            <li><a href="#contact" class="footer__link">Contact</a></li>
-                            <li><a href="#press" class="footer__link">Press</a></li>
+                            <li><a href="#about" class="footer__link">AI</a></li>
+                            <li><a href="#careers" class="footer__link">Web2</a></li>
+                            <li><a href="#cta" class="footer__link">Web3</a></li>
+                            <li><a href="#press" class="footer__link">Education</a></li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="footer__bottom">
-                    <p class="footer__copyright">© 2025 NEXUS3. All rights reserved.</p>
+                    <p class="footer__copyright">© MR P All rights reserved.</p>
                 </div>
             </div>
         </footer>
@@ -2202,6 +2398,7 @@
             address: null
         };
 
+    
         const walletButton = document.getElementById('walletButton');
         const walletText = document.getElementById('walletText');
 
@@ -2210,13 +2407,13 @@
 
             walletState.connecting = true;
             walletButton.classList.add('wallet-button--connecting');
-            walletText.textContent = 'Connecting...';
+            walletText.textContent = 'THANKS';
 
             // Simulate wallet connection
             setTimeout(() => {
                 walletState.connected = true;
                 walletState.connecting = false;
-                walletState.address = '0x' + Math.random().toString(16).substr(2, 8);
+                // walletState.address = '0x' + Math.random().toString(16).substr(2, 8);
                 
                 walletButton.classList.remove('wallet-button--connecting');
                 walletButton.classList.add('wallet-button--connected');
