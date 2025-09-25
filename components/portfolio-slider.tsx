@@ -22,6 +22,7 @@ interface SliderConfig {
   autoPlay: boolean
   showDots: boolean
   showArrows: boolean
+  autoPlayDelay: number
 }
 
 const PORTFOLIO_DATA: PortfolioItem[] = [
@@ -97,14 +98,16 @@ const PORTFOLIO_DATA: PortfolioItem[] = [
 ]
 
 const SLIDER_CONFIG: SliderConfig = {
-  autoPlay: false,
+  autoPlay: true,
   showDots: true,
   showArrows: true,
+  autoPlayDelay: 10000, // 10 seconds
 }
 
 export default function PortfolioSlider(): JSX.Element {
   const [currentIndex, setCurrentIndex] = useState<number>(0)
   const [direction, setDirection] = useState<number>(0)
+  const [isPaused, setIsPaused] = useState<boolean>(false)
 
   const nextSlide = useCallback((): void => {
     setDirection(1)
@@ -143,6 +146,17 @@ export default function PortfolioSlider(): JSX.Element {
     return () => window.removeEventListener("keydown", handleKeyDown)
   }, [handleKeyDown])
 
+  // Auto-play functionality
+  useEffect(() => {
+    if (!SLIDER_CONFIG.autoPlay || isPaused) return
+
+    const interval = setInterval(() => {
+      nextSlide()
+    }, SLIDER_CONFIG.autoPlayDelay)
+
+    return () => clearInterval(interval)
+  }, [nextSlide, isPaused])
+
   const slideVariants = {
     enter: (direction: number) => ({
       x: direction > 0 ? 1000 : -1000,
@@ -168,7 +182,11 @@ export default function PortfolioSlider(): JSX.Element {
   const currentItem = PORTFOLIO_DATA[currentIndex]
 
   return (
-    <div className="portfolio-slider">
+    <div
+      className="portfolio-slider"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <div className="portfolio-slider__container">
         {/* Main Slider */}
         <div className="portfolio-slider__main">

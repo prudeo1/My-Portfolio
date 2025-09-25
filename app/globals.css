@@ -1,4 +1,10 @@
 /* CSS Reset and Base Styles */
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+
+
 * {
   margin: 0;
   padding: 0;
@@ -2882,3 +2888,4 @@ body {
 .nft-grid .nft-card:nth-child(4) {
   animation-delay: 0.4s;
 }
+
